@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- Runs the *Test.cs files that sit beside the code (xUnit). -->
+  <ItemGroup>
+    <Compile Include="../../core/**/*Test.cs;../../features/**/*Test.cs" />
+    <ProjectReference Include="../../project.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.*" />
+    <PackageReference Include="xunit" Version="2.*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.*" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+node_modules
+dist
+bin/
+obj/
+.env*
+!.env.example
+*.tsbuildinfo
+# generated from core/manifest.json and features/*/manifest.json
+generated/
+public/gen/
+
+.DS_Store
+*.log
