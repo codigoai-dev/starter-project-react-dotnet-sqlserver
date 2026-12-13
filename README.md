@@ -1,32 +1,22 @@
 # Free React + ASP.NET Core + SQL Server Starter Template
 
-A free React + ASP.NET Core + SQL Server starter template and boilerplate for building websites or web apps with an AI coding agent. The starter project separates app wiring, core capabilities and optional features. A skeleton, not a finished product: no theme, content or optional features are included.
+CodigoAi gives you and your coding agent a working foundation. Add the theme, sign-in and product features your app needs as you build. Starting with fewer assumptions leaves you free to choose your tools and can save agent credits on rework.
 
 [Free React + ASP.NET Core + SQL Server starter template: details and setup](https://codigoai.dev/library/stacks/react-dotnet-sqlserver).
 
 Related: [React + ASP.NET Core + Azure SQL](https://github.com/codigoai-dev/starter-project-react-dotnet-azure) · [Angular + ASP.NET Core + SQL Server](https://github.com/codigoai-dev/starter-project-angular-dotnet-sqlserver) · [React + Spring Boot](https://github.com/codigoai-dev/starter-project-react-springboot-postgres) · [All starter templates](https://codigoai.dev/library/stacks).
 
-It keeps code in the right place. It doesn't check that the code works or is secure, so review what gets built.
+**Stack:** React (TypeScript with Vite), ASP.NET Core (C#), SQL Server.
 
-**Stack:** React (TypeScript), ASP.NET Core (C#), SQL Server. No UI library or ORM.
+Fixed public pages ship as HTML. Pages with data loaders serve metadata and load their content in the browser.
 
-**Build tool:** Vite comes set up for the React frontend. You can replace it; `core/` and `features/` stay where they are.
+## Project structure
 
-**Search engines:** fixed public pages are built into real HTML. Pages showing database content get a proper title and description, but their content loads in the browser. If search traffic to that content is central, a server-rendered starter suits better.
+- `core/` owns the workflows the app needs to work and the utilities they share.
+- `features/<name>/` holds optional modules. Core works with every feature turned off.
+- `app/` connects the modules. Their manifests register pages, navigation and slots.
 
-## Structure
-
-```
-app/        wiring only: server, page rendering, menu, sitemap, error messages
-core/       the project's essentials (home, products, checkout...) plus shared plumbing
-features/   optional extras, one folder each (a payment method, reviews, a blog)
-scripts/    new, remove, replace, switch, migrate, check
-```
-
-- **Core** is what the project can't work without. It works on its own.
-- **Features** can be added, removed, turned off or swapped. They use core; core never uses them. A feature fills slots that core pages offer.
-- Core and every feature have the same shape: `manifest.json`, `frontend/`, `backend/` (with `db/migrations`). The manifest creates the pages, menu links, icons and slot content, so nothing is wired by hand.
-- Why: files have assigned places, changes stay inside one folder, parts can be removed or replaced safely, and people can work on separate features without conflicts. The build checks these rules.
+Follow [AGENTS.md](AGENTS.md) for module boundaries, project-specific security and how to verify changes.
 
 ## Run
 
@@ -43,7 +33,7 @@ Open http://localhost:3000 for a short manual page (`welcome.html`). Delete it w
 
 Behind a proxy that handles HTTPS, set `SITE_URL` to the public address, or form posts are refused.
 
-## Add things
+## Add a module
 
 ```bash
 npm run new -- core products products   # a core page
@@ -52,7 +42,7 @@ npm run new -- docs docs                # a feature with a public page
 npm run remove -- docs                  # remove a feature cleanly
 ```
 
-Turn a feature off with `"enabled": false` in its manifest. Upgrade one beside the working version with `npm run replace` and `npm run switch`.
+Disable a feature in its manifest with `"enabled": false`. Use `npm run replace` and `npm run switch` to prepare and activate a replacement.
 
 ## Database
 
@@ -64,18 +54,16 @@ npm run migrate          # creates the database and tables, and loads any sample
 No SQL Server yet? Install the free Developer or Express edition (Windows, Linux), or run it in Docker with your own strong password (this accepts Microsoft's license):
 
 ```bash
-docker run -d -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD='<your-password>' mcr.microsoft.com/mssql/server:2022-latest
+docker run -d -p 127.0.0.1:1433:1433 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD='<your-password>' mcr.microsoft.com/mssql/server:2022-latest
 ```
 
 On a Mac with Apple silicon, add `--platform linux/amd64`. In Docker Desktop, under Settings, General, also choose **Apple Virtualization framework** with **Rosetta**; with other engines SQL Server can crash on start.
 
 ## Where things go
 
-- Site name, description, private mode: `core/site.json` (`"mode": "private"` keeps the whole project out of search engines).
-- Colors, fonts, spacing, error-page look: `core/frontend/styles/theme.css`.
-- Menu and footer markup: `core/frontend/shell/`.
+- Set the site name, description and indexing policy in `core/site.json`. Use server-side access controls for private pages.
+- Set shared styles in `core/frontend/styles/theme.css` and edit the menu and footer in `core/frontend/shell/`.
 - Fixed text or data: `content/` in the module. Tests: `*.test.ts` or `*Test.cs` beside the code.
-- Agents: read `AGENTS.md`.
 
 ## License
 
